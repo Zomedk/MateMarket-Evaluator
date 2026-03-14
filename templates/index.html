@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚恋市场个人 SWOT 量化评分</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --bg: #f1f2f6;
+        }
+        body { font-family: 'PingFang SC', sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; width: 100%; max-width: 600px; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .step { display: none; }
+        .step.active { display: block; }
+        h2 { color: var(--secondary); border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        .question { margin: 20px 0; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input[type="number"] { width: 60px; padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+        .hint { font-size: 0.85em; color: #666; margin-left: 10px; }
+        .btns { margin-top: 30px; display: flex; justify-content: space-between; }
+        button { padding: 10px 25px; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-prev { background: #ced4da; color: var(--secondary); }
+        .btn-restart { background: #747d8c; color: white; margin-top: 20px; }
+        #result { text-align: center; }
+        .score-display { font-size: 48px; color: var(--primary); font-weight: bold; }
+        .level-tag { font-size: 24px; color: #2f3542; margin: 10px 0; }
+        .analysis-box { background: #f9f9f9; padding: 20px; border-left: 5px solid var(--primary); text-align: left; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="survey-container">
+        <div class="step active" id="step0">
+            <h2>婚恋市场个人SWOT量化评分</h2>
+            <p>说明：根据自身情况对每项打分，系统将自动计算您的婚恋竞争力位阶。</p>
+            <div class="btns">
+                <span></span>
+                <button class="btn-next" onclick="nextStep(1)">开始测评</button>
+            </div>
+        </div>
+
+        <div class="step" id="step1">
+            <h2>一、优势</h2>
+            <div class="question">
+                <label>本地户籍/稳定房产 <span class="hint">(0-3分)</span></label>
+                <input type="number" class="s-input" min="0" max="3" value="0">
+            </div>
+            <div class="question">
+                <label>高学历（硕士及以上/重点院校） <span class="hint">(0-3分)</span></label>
+                <input type="number" class="s-input" min="0" max="3" value="0">
+            </div>
+            <div class="question">
+                <label>优质职业（稳定/高认可度） <span class="hint">(0-3分)</span></label>
+                <input type="number" class="s-input" min="0" max="3" value="0">
+            </div>
+            <div class="question">
+                <label>良好外貌/健康状况 <span class="hint">(0-3分)</span></label>
+                <input type="number" class="s-input" min="0" max="3" value="0">
+            </div>
+            <div class="question">
+                <label>原生家庭和睦（无负担） <span class="hint">(0-3分)</span></label>
+                <input type="number" class="s-input" min="0" max="3" value="0">
+            </div>
+            <div class="question">
+                <label>情绪稳定/共情能力/婚恋观清晰/沟通/兴趣 <span class="hint">(软件总分 0-20分)</span></label>
+                <input type="number" class="s-input" min="0" max="20" value="0">
+            </div>
+            <div class="question">
+                <label>职业成长性/学习能力 <span class="hint">(0-5分)</span></label>
+                <input type="number" class="s-input" min="0" max="5" value="0">
+            </div>
+            <div class="btns">
+                <button class="btn-prev" onclick="nextStep(0)">上一步</button>
+                <button class="btn-next" onclick="nextStep(2)">下一步</button>
+            </div>
+        </div>
+
+        <div class="step" id="step2">
+            <h2>二、劣势 </h2>
+            <p class="hint">注：符合该项则打分，此项为扣分项</p>
+            <div class="question">
+                <label>硬件劣势（户籍/经济/年龄/家庭负担） <span class="hint">(0-10分)</span></label>
+                <input type="number" class="w-input" min="0" max="10" value="0">
+            </div>
+            <div class="question">
+                <label>软件劣势（情绪差/沟通不良/自我中心） <span class="hint">(0-15分)</span></label>
+                <input type="number" class="w-input" min="0" max="15" value="0">
+            </div>
+            <div class="question">
+                <label>潜件劣势（职业瓶颈/拒绝改变） <span class="hint">(0-5分)</span></label>
+                <input type="number" class="w-input" min="0" max="5" value="0">
+            </div>
+            <div class="btns">
+                <button class="btn-prev" onclick="nextStep(1)">上一步</button>
+                <button class="btn-next" onclick="nextStep(3)">下一步</button>
+            </div>
+        </div>
+
+        <div class="step" id="step3">
+            <h2>三 & 四、机会与威胁</h2>
+            <div class="question">
+                <label>机会得分（社交平台/人脉/自我提升/匹配度） <span class="hint">(0-20分)</span></label>
+                <input type="number" class="o-input" min="0" max="20" value="0">
+            </div>
+            <div class="question">
+                <label>威胁扣分（竞争压力/阶层壁垒/价值观冲突） <span class="hint">(0-10分)</span></label>
+                <input type="number" class="t-input" min="0" max="10" value="0">
+            </div>
+            <div class="btns">
+                <button class="btn-prev" onclick="nextStep(2)">上一步</button>
+                <button class="btn-next" onclick="submitSurvey()">查看分析结果</button>
+            </div>
+        </div>
+
+        <div class="step" id="result-step">
+            <div id="result">
+                <h2>测评报告</h2>
+                <div class="score-display" id="final-score">0</div>
+                <div class="level-tag" id="level-name">-</div>
+                <div class="analysis-box" id="analysis-text"></div>
+                <button class="btn-restart" onclick="location.reload()">重新测评</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 0;
+
+    function nextStep(step) {
+        document.querySelector(`.step.active`).classList.remove('active');
+        document.getElementById(`step${step}`).classList.add('active');
+        currentStep = step;
+    }
+
+    async function submitSurvey() {
+        const data = {
+            strengths: Array.from(document.querySelectorAll('.s-input')).map(i => Number(i.value)),
+            weaknesses: Array.from(document.querySelectorAll('.w-input')).map(i => Number(i.value)),
+            opportunities: Array.from(document.querySelectorAll('.o-input')).map(i => Number(i.value)),
+            threats: Array.from(document.querySelectorAll('.t-input')).map(i => Number(i.value))
+        };
+
+        const response = await fetch('/calculate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        
+        document.getElementById('final-score').innerText = result.score + ' 分';
+        document.getElementById('level-name').innerText = result.level;
+        document.getElementById('analysis-text').innerText = result.analysis;
+        
+        document.querySelector(`.step.active`).classList.remove('active');
+        document.getElementById('result-step').classList.add('active');
+    }
+</script>
+
+</body>
+</html>
