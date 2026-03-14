@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚恋市场 SWOT 量化评估</title>
+    <style>
+        :root { --primary: #ff4757; --secondary: #2f3542; --bg: #f7f8fa; }
+        body { font-family: 'PingFang SC', system-ui, sans-serif; background: var(--bg); margin: 0; padding: 20px; display: flex; justify-content: center; font-size: 18px; }
+        .card { background: white; width: 100%; max-width: 650px; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .progress-bar { height: 6px; background: #eee; border-radius: 3px; margin-bottom: 30px; }
+        .progress-inner { height: 100%; background: var(--primary); width: 0%; transition: 0.3s; }
+        .step { display: none; } .step.active { display: block; }
+        h2 { color: var(--secondary); border-left: 5px solid var(--primary); padding-left: 12px; margin-bottom: 25px; }
+        h3 { font-size: 1.1em; color: var(--primary); background: #fff5f6; padding: 8px; border-radius: 5px; }
+        .q { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #f0f0f0; }
+        label { flex: 1; padding-right: 15px; font-size: 0.95em; }
+        input { width: 70px; padding: 10px; border: 2px solid #eee; border-radius: 8px; text-align: center; font-size: 1em; }
+        .hint { font-size: 0.8em; color: #999; display: block; margin-top: 4px; }
+        .btns { margin-top: 30px; display: flex; gap: 15px; }
+        button { flex: 1; padding: 15px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 1em; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-prev { background: #eee; color: var(--secondary); }
+        .score-box { text-align: center; }
+        .big-score { font-size: 80px; color: var(--primary); font-weight: bold; margin: 10px 0; }
+        .analysis { background: #f9f9f9; padding: 25px; border-radius: 12px; text-align: left; line-height: 1.7; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="progress-bar"><div class="progress-inner" id="pb"></div></div>
+
+    <div class="step active" id="s0">
+        <h2>测评说明</h2>
+        <p>根据自身情况打分（0-5分），5分为显著优势，0分为明显劣势。</p>
+        <p><strong>计算公式：</strong>优势 + 机会 - 劣势 - 威胁 + 40保底</p>
+        <button class="btn-next" onclick="go(1)">开始评估</button>
+    </div>
+
+    <div class="step" id="s1">
+        <h2>一、优势 (Strengths)</h2>
+        <h3>1. 硬件优势 (各0-3分)</h3>
+        <div class="q"><label>本地户籍/稳定房产</label><input type="number" class="val-s" min="0" max="3" value="0"></div>
+        <div class="q"><label>高学历 (硕士+/重点院校)</label><input type="number" class="val-s" min="0" max="3" value="0"></div>
+        <div class="q"><label>优质职业 (稳定/高认可)</label><input type="number" class="val-s" min="0" max="3" value="0"></div>
+        <div class="q"><label>良好外貌/健康状况</label><input type="number" class="val-s" min="0" max="3" value="0"></div>
+        <div class="q"><label>原生家庭和睦 (无负担)</label><input type="number" class="val-s" min="0" max="3" value="0"></div>
+        <div class="btns"><button class="btn-prev" onclick="go(0)">首页</button><button class="btn-next" onclick="go(2)">下一步</button></div>
+    </div>
+
+    <div class="step" id="s2">
+        <h2>一、优势 (Strengths)</h2>
+        <h3>2. 软件优势 (各0-4分)</h3>
+        <div class="q"><label>情绪稳定 (冷静处理矛盾)</label><input type="number" class="val-s" min="0" max="4" value="0"></div>
+        <div class="q"><label>高共情能力 (关注伴侣需求)</label><input type="number" class="val-s" min="0" max="4" value="0"></div>
+        <div class="q"><label>婚恋观清晰 (目标明确)</label><input type="number" class="val-s" min="0" max="4" value="0"></div>
+        <div class="q"><label>良好沟通习惯 (坦诚不回避)</label><input type="number" class="val-s" min="0" max="4" value="0"></div>
+        <div class="q"><label>兴趣丰富 (提供情绪价值)</label><input type="number" class="val-s" min="0" max="4" value="0"></div>
+        <h3>3. 潜件优势 (0-5分)</h3>
+        <div class="q"><label>职业成长性/学习能力</label><input type="number" class="val-s" min="0" max="5" value="0"></div>
+        <div class="btns"><button class="btn-prev" onclick="go(1)">上一步</button><button class="btn-next" onclick="go(3)">进入劣势篇</button></div>
+    </div>
+
+    <div class="step" id="s3">
+        <h2>二、劣势 (Weaknesses)</h2>
+        <h3>硬件劣势扣分 (符合则填分)</h3>
+        <div class="q"><label>非本地户籍/无稳定房产 <span class="hint">扣0-2</span></label><input type="number" class="val-w" min="0" max="2" value="0"></div>
+        <div class="q"><label>经济薄弱 (负债/不稳) <span class="hint">扣0-2</span></label><input type="number" class="val-w" min="0" max="2" value="0"></div>
+        <div class="q"><label>年龄敏感 (35+女/40+男) <span class="hint">扣0-2</span></label><input type="number" class="val-w" min="0" max="2" value="0"></div>
+        <div class="q"><label>原生家庭有负担 <span class="hint">扣0-4</span></label><input type="number" class="val-w" min="0" max="4" value="0"></div>
+        <h3>软件/潜件劣势扣分</h3>
+        <div class="q"><label>情绪管理差 (易怒/敏感) <span class="hint">扣0-3</span></label><input type="number" class="val-w" min="0" max="3" value="0"></div>
+        <div class="q"><label>沟通模式不良 (冷战/指责) <span class="hint">扣0-3</span></label><input type="number" class="val-w" min="0" max="3" value="0"></div>
+        <div class="q"><label>婚恋观模糊 (摇摆) <span class="hint">扣0-3</span></label><input type="number" class="val-w" min="0" max="3" value="0"></div>
+        <div class="q"><label>过度自我中心 <span class="hint">扣0-6</span></label><input type="number" class="val-w" min="0" max="6" value="0"></div>
+        <div class="q"><label>职业瓶颈/拒绝改变 <span class="hint">扣0-5</span></label><input type="number" class="val-w" min="0" max="5" value="0"></div>
+        <div class="btns"><button class="btn-prev" onclick="go(2)">上一步</button><button class="btn-next" onclick="go(4)">进入机会篇</button></div>
+    </div>
+
+    <div class="step" id="s4">
+        <h2>三、机会 & 四、威胁</h2>
+        <h3>机会项 (各0-5分)</h3>
+        <div class="q"><label>利用线上/社群扩大圈层</label><input type="number" class="val-o" min="0" max="5" value="0"></div>
+        <div class="q"><label>人脉提供优质资源</label><input type="number" class="val-o" min="0" max="5" value="0"></div>
+        <div class="q"><label>自我提升空间 (学历/软件)</label><input type="number" class="val-o" min="0" max="5" value="0"></div>
+        <div class="q"><label>匹配目标群体对自身的需度</label><input type="number" class="val-o" min="0" max="5" value="0"></div>
+        <h3>威胁项 (扣分)</h3>
+        <div class="q"><label>性别比/年龄竞争压力 <span class="hint">扣0-3</span></label><input type="number" class="val-t" min="0" max="3" value="0"></div>
+        <div class="q"><label>本地圈层/高净值壁垒 <span class="hint">扣0-3</span></label><input type="number" class="val-t" min="0" max="3" value="0"></div>
+        <div class="q"><label>遇“伪装者”/价值观风险 <span class="hint">扣0-4</span></label><input type="number" class="val-t" min="0" max="4" value="0"></div>
+        <div class="btns"><button class="btn-prev" onclick="go(3)">上一步</button><button class="btn-next" onclick="submit()">查看分析结论</button></div>
+    </div>
+
+    <div class="step" id="s5">
+        <div class="score-box">
+            <h2>测评分析报告</h2>
+            <div class="big-score" id="res-score">0</div>
+            <div id="res-level" style="font-weight:bold; font-size:1.4em; margin-bottom:15px;"></div>
+            <div class="analysis" id="res-desc"></div>
+            <button class="btn-prev" style="margin-top:20px; width:100%;" onclick="location.reload()">重新测评</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function go(i) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('s' + i).classList.add('active');
+        document.getElementById('pb').style.width = (i / 5 * 100) + '%';
+        window.scrollTo(0,0);
+    }
+
+    async function submit() {
+        const getData = (cls) => Array.from(document.querySelectorAll(cls)).map(i => i.value);
+        const payload = {
+            val_s: getData('.val-s'),
+            val_w: getData('.val-w'),
+            val_o: getData('.val-o'),
+            val_t: getData('.val-t')
+        };
+
+        try {
+            const res = await fetch('http://127.0.0.1:5000/api/analyze', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            document.getElementById('res-score').innerText = data.score;
+            document.getElementById('res-level').innerText = data.level;
+            document.getElementById('res-desc').innerText = data.description;
+            go(5);
+        } catch (e) {
+            alert('后端未启动，请运行 backend/app.py');
+        }
+    }
+</script>
+</body>
+</html>

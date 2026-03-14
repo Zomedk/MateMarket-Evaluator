@@ -1,0 +1,84 @@
+:root {
+    --primary: #6c5ce7;
+    --accent: #ff7675;
+    --bg: #f0f2f5;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.progress-container {
+    height: 6px;
+    background: #dfe6e9;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: 0.4s ease;
+}
+
+.step-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    display: none;
+    animation: slideIn 0.3s ease-out;
+}
+
+.step-card.active { display: block; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 2rem; color: #2d3436; margin: 0; }
+.highlight { color: var(--primary); }
+.section-tag { color: var(--accent); font-weight: bold; font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 10px; }
+
+.input-group { margin: 20px 0; }
+label { display: block; margin-bottom: 8px; font-size: 0.95rem; color: #636e72; }
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary { background: var(--primary); color: white; width: 100%; }
+.btn-secondary { background: #f1f2f6; color: #2d3436; }
+
+.final-score { font-size: 4rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+.level-badge { background: var(--accent); color: white; padding: 6px 16px; border-radius: 50px; display: inline-block; }
+.desc-text { color: #636e72; line-height: 1.6; margin: 20px 0; }
